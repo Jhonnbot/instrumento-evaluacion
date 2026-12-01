@@ -18,19 +18,16 @@ class AuthenticatedSessionController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $datos = $request->validate([
-            'identificador' => ['required', 'string', 'max:150'],
+            'correo' => ['required', 'email', 'max:150'],
             'password' => ['required', 'string'],
         ]);
 
-        $identificador = trim($datos['identificador']);
-        // Identificador numérico secuencial o correo electrónico.
-        $campo = ctype_digit($identificador) ? 'id_usuario' : 'correo';
-        $valor = $campo === 'correo' ? mb_strtolower($identificador) : $identificador;
+        $correo = mb_strtolower(trim($datos['correo']));
 
-        if (! Auth::attempt([$campo => $valor, 'password' => $datos['password'], 'estado' => 'activo'])) {
+        if (! Auth::attempt(['correo' => $correo, 'password' => $datos['password'], 'estado' => 'activo'])) {
             return back()->withErrors([
-                'identificador' => 'Las credenciales son incorrectas o la cuenta está inactiva.',
-            ])->onlyInput('identificador');
+                'correo' => 'Las credenciales son incorrectas o la cuenta está inactiva.',
+            ])->onlyInput('correo');
         }
 
         $request->session()->regenerate();

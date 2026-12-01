@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0c1f3f">
     <title>@yield('title', 'Instrumento de Evaluación') | COCOSOFT</title>
-    <link rel="stylesheet" href="{{ asset('css/cocosoft.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/cocosoft.css') }}?v=compacto1">
 </head>
 <body>
 @php
@@ -19,7 +19,7 @@
     <div class="coco-auth-shell">
         <div class="coco-auth-layout">
             <aside class="coco-auth-intro">
-                <div class="coco-auth-brand"><span class="coco-brand-mark">C</span><div><strong>COCOSOFT</strong><small>INSTRUMENTO DE EVALUACIÓN</small></div></div>
+                <div class="coco-auth-brand"><img class="coco-brand-logo" src="{{ asset('img/cocosoft-logo.png') }}?v=compacto1" alt="CocoSoft" width="200" height="67" style="display:block;width:200px;max-width:100%;height:auto;object-fit:contain"><small class="coco-brand-subtitle">INSTRUMENTO DE EVALUACIÓN</small></div>
                 <div class="coco-auth-story">
                     <span class="coco-eyebrow">{{ request()->routeIs('register') ? 'COMIENZA TU ACCESO' : 'TU ESPACIO DE EVALUACIÓN' }}</span>
                     <h1>{{ request()->routeIs('register') ? 'Tu camino al logro' : 'Tu siguiente paso' }} <span>{{ request()->routeIs('register') ? 'empieza aquí.' : 'comienza aquí.' }}</span></h1>
@@ -50,7 +50,7 @@
     </div>
 @elseif ($esPublica)
     <header class="coco-public-bar"><div class="coco-public-bar-inner">
-        <a class="coco-brand" href="{{ route('constancias.verificar.formulario') }}"><span class="coco-brand-mark">C</span><span><span class="coco-brand-name">COCOSOFT</span><span class="coco-brand-sub" style="display:block">INSTRUMENTO DE EVALUACIÓN</span></span></a>
+        <a class="coco-brand coco-brand--public" href="{{ route('constancias.verificar.formulario') }}"><img class="coco-brand-logo" src="{{ asset('img/cocosoft-logo.png') }}?v=compacto1" alt="CocoSoft" width="200" height="67" style="display:block;width:200px;max-width:100%;height:auto;object-fit:contain"><span class="coco-brand-subtitle">INSTRUMENTO DE EVALUACIÓN</span></a>
         <nav aria-label="Navegación pública"><a href="{{ route('constancias.verificar.formulario') }}">Verificar constancia</a> &nbsp; · &nbsp; <a href="{{ route('login') }}">Iniciar sesión</a></nav>
     </div></header>
     <div class="coco-public-hero"><div class="coco-public-hero-inner"><span class="coco-eyebrow" style="color:#8eebe0">VERIFICACIÓN OFICIAL</span><h1>Verificación de constancias</h1><p>Consulta la autenticidad y vigencia de una constancia emitida por el Instrumento de Evaluación COCOSOFT.</p></div></div>
@@ -63,7 +63,7 @@
     <div class="coco-sidebar-backdrop" data-coco-backdrop></div>
     <div class="coco-app">
         <aside class="coco-sidebar" data-coco-sidebar aria-label="{{ $esAlumno ? 'Navegación del alumno' : 'Navegación administrativa' }}">
-            <a class="coco-brand" href="{{ $esAlumno ? route('alumno.panel') : route('coordinador.panel') }}"><span class="coco-brand-mark">C</span><span><span class="coco-brand-name">COCOSOFT</span><span class="coco-brand-sub" style="display:block">INSTRUMENTO DE EVALUACIÓN</span></span></a>
+            <a class="coco-brand" href="{{ $esAlumno ? route('alumno.panel') : route('coordinador.panel') }}"><img class="coco-brand-logo" src="{{ asset('img/cocosoft-logo.png') }}?v=compacto1" alt="CocoSoft" width="200" height="67" style="display:block;width:200px;max-width:100%;height:auto;object-fit:contain"><span class="coco-brand-subtitle">INSTRUMENTO DE EVALUACIÓN</span></a>
             <div class="coco-nav-group"><div class="coco-nav-label">{{ $esAlumno ? 'MI ESPACIO' : 'ADMINISTRACIÓN' }}</div><nav class="coco-nav" aria-label="Secciones">
                 @if($esAlumno)
                     <a href="{{route('alumno.panel')}}" @class(['is-active'=>request()->routeIs('alumno.panel')]) @if(request()->routeIs('alumno.panel')) aria-current="page" @endif><span class="coco-nav-icon">▦</span>Inicio</a>

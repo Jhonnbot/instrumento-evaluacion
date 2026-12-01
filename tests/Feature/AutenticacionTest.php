@@ -51,11 +51,11 @@ test('el correo y la CURP no pueden duplicarse', function () {
     ])->assertSessionHasErrors(['correo', 'curp']);
 });
 
-test('un alumno puede iniciar sesión con el correo o con el ID secuencial', function () {
+test('un alumno puede iniciar sesión exclusivamente con el correo y cerrar sesión', function () {
     $usuario = User::factory()->create(['correo' => 'ana@example.com']);
 
     $this->post('/iniciar-sesion', [
-        'identificador' => 'ana@example.com', 'password' => 'ClaveDePruebas2026!',
+        'correo' => 'ana@example.com', 'password' => 'ClaveDePruebas2026!',
     ])->assertRedirect(route('alumno.panel'));
     $this->assertAuthenticatedAs($usuario);
 
@@ -63,16 +63,30 @@ test('un alumno puede iniciar sesión con el correo o con el ID secuencial', fun
     $this->assertGuest();
 
     $this->post('/iniciar-sesion', [
-        'identificador' => (string) $usuario->id_usuario, 'password' => 'ClaveDePruebas2026!',
+        'correo' => 'ANA@EXAMPLE.COM', 'password' => 'ClaveDePruebas2026!',
     ])->assertRedirect(route('alumno.panel'));
     $this->assertAuthenticatedAs($usuario);
+});
+
+test('el servidor rechaza el ID numerico y el parametro anterior de autenticacion', function () {
+    $usuario = User::factory()->create();
+
+    $this->from(route('login'))->post('/iniciar-sesion', [
+        'correo' => (string) $usuario->id_usuario, 'password' => 'ClaveDePruebas2026!',
+    ])->assertRedirect(route('login'))->assertSessionHasErrors(['correo']);
+    $this->assertGuest();
+
+    $this->from(route('login'))->post('/iniciar-sesion', [
+        'identificador' => (string) $usuario->id_usuario, 'password' => 'ClaveDePruebas2026!',
+    ])->assertRedirect(route('login'))->assertSessionHasErrors(['correo']);
+    $this->assertGuest();
 });
 
 test('el coordinador tiene su panel y un alumno no puede acceder a él', function () {
     $coordinador = User::factory()->coordinador()->create();
 
     $this->post('/iniciar-sesion', [
-        'identificador' => $coordinador->correo, 'password' => 'ClaveDePruebas2026!',
+        'correo' => $coordinador->correo, 'password' => 'ClaveDePruebas2026!',
     ])->assertRedirect(route('coordinador.panel'));
 
     $this->actingAs(User::factory()->create())
@@ -84,8 +98,8 @@ test('una cuenta desactivada no puede iniciar sesión', function () {
     $usuario = User::factory()->inactivo()->create();
 
     $this->post('/iniciar-sesion', [
-        'identificador' => $usuario->correo, 'password' => 'ClaveDePruebas2026!',
-    ])->assertSessionHasErrors(['identificador']);
+        'correo' => $usuario->correo, 'password' => 'ClaveDePruebas2026!',
+    ])->assertSessionHasErrors(['correo']);
 
     $this->assertGuest();
 });
