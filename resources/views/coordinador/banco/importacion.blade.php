@@ -1,7 +1,7 @@
 @extends('layouts.auth')
 @section('title', 'Importación masiva de preguntas')
 @section('content')
-    <h2>Importación masiva de preguntas — HU-04</h2>
+    <h2>Importación masiva de preguntas</h2>
     <p><a href="{{ route('coordinador.banco.index') }}">Volver al banco de preguntas</a> ·
         <a href="{{ route('coordinador.banco.categorias.index') }}">Categorías</a> ·
         <a href="{{ route('coordinador.banco.temas.index') }}">Temas</a></p>
